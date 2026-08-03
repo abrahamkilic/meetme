@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-bright": "#fff8f7",
+                    "surface-container-high": "#f6e4e4",
+                    "on-surface": "#221919",
+                    "surface-container-highest": "#f0dfde",
+                    "primary-container": "#ffd1dc",
+                    "tertiary": "#60603e",
+                    "on-tertiary-container": "#636340",
+                    "on-secondary-fixed-variant": "#5a422a",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#fceae9",
+                    "on-primary-fixed-variant": "#5e3e47",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#d3c3c5",
+                    "inverse-primary": "#e7bbc6",
+                    "surface": "#fff8f7",
+                    "secondary": "#74593f",
+                    "tertiary-container": "#e1dfb4",
+                    "primary-fixed": "#ffd9e2",
+                    "background": "#fff8f7",
+                    "surface-dim": "#e7d6d6",
+                    "on-secondary-container": "#795d43",
+                    "on-surface-variant": "#4f4446",
+                    "on-tertiary-fixed-variant": "#484828",
+                    "surface-container-low": "#fff0f0",
+                    "secondary-container": "#fed9b8",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#382e2e",
+                    "primary-fixed-dim": "#e7bbc6",
+                    "primary": "#78555e",
+                    "surface-tint": "#78555e",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#feedec",
+                    "tertiary-fixed-dim": "#cac99f",
+                    "on-primary-container": "#7a5761",
+                    "outline": "#817476",
+                    "secondary-fixed": "#ffdcbe",
+                    "on-background": "#221919",
+                    "on-secondary-fixed": "#2a1704",
+                    "on-primary-fixed": "#2d141c",
+                    "tertiary-fixed": "#e6e5b9",
+                    "secondary-fixed-dim": "#e3c0a0",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#f0dfde",
+                    "on-tertiary-fixed": "#1d1d03"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "section-margin": "40px",
+                    "container-padding": "24px",
+                    "element-gap": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Nunito Sans"],
+                    "label-sm": ["Quicksand"],
+                    "display-lg": ["Quicksand"],
+                    "headline-lg": ["Quicksand"],
+                    "headline-lg-mobile": ["Quicksand"],
+                    "title-md": ["Quicksand"],
+                    "body-md": ["Nunito Sans"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fff8f7;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .squishy-active:active {
+            transform: scale(0.95);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+        .heart-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 18.35l-1.45-1.32C3.4 12.36 0 9.28 0 5.5 0 2.42 2.42 0 5.5 0 7.24 0 8.91.81 10 2.09 11.09.81 12.76 0 14.5 0 17.58 0 20 2.42 20 5.50 20 9.28 16.6 12.36 11.45 17.03L10 18.35z' fill='%2378555e' fill-opacity='0.03'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface flex flex-col min-h-screen">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-40 bg-transparent">
+<div class="flex justify-between items-center w-full px-container-padding py-base max-w-[800px] mx-auto">
+<button class="text-primary hover:scale-105 transition-transform active:scale-95 duration-200">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-display-lg text-headline-lg-mobile text-primary">Buluşalım</h1>
+<button class="text-primary hover:scale-105 transition-transform active:scale-95 duration-200">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</header>
+<main class="flex-grow flex items-center justify-center px-container-padding pt-24 pb-32 heart-pattern">
+<div class="w-full max-w-[800px]">
+<!-- Progress Indicator -->
+<div class="flex justify-center items-center gap-element-gap mb-section-margin">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-on-surface-variant/20">favorite</span>
+<span class="material-symbols-outlined text-on-surface-variant/20">favorite</span>
+</div>
+<!-- Content Card -->
+<div class="bg-surface-container-lowest rounded-lg p-container-padding shadow-[0_12px_40px_rgba(225,29,72,0.08)] border-2 border-primary-container relative overflow-hidden">
+<!-- Atmospheric Doodle (Top-Right) -->
+<div class="absolute -top-4 -right-4 opacity-10 rotate-12 pointer-events-none">
+<span class="material-symbols-outlined text-[120px]">calendar_month</span>
+</div>
+<div class="relative z-10 space-y-element-gap">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface text-center mb-base">
+                        Eee... Ne zaman musaitsin? 📅
+                    </h2>
+<!-- Cute Calendar Date Picker UI -->
+<div class="bg-surface-container-low rounded-lg p-4 border border-outline-variant/30">
+<div class="flex items-center justify-between mb-4 px-2">
+<span class="font-title-md text-primary">Eylül 2024</span>
+<div class="flex gap-2">
+<button class="p-1 hover:bg-primary-container rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant">chevron_left</span></button>
+<button class="p-1 hover:bg-primary-container rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant">chevron_right</span></button>
+</div>
+</div>
+<div class="calendar-grid text-center font-label-sm text-on-surface-variant mb-2">
+<span>Pt</span><span>Sa</span><span>Ça</span><span>Pe</span><span>Cu</span><span>Ct</span><span>Pz</span>
+</div>
+<div class="calendar-grid">
+<!-- Dummy Dates -->
+<div class="p-2 text-on-surface-variant/30 font-body-md">28</div>
+<div class="p-2 text-on-surface-variant/30 font-body-md">29</div>
+<div class="p-2 text-on-surface-variant/30 font-body-md">30</div>
+<div class="p-2 text-on-surface-variant/30 font-body-md">31</div>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">1</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">2</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">3</button>
+<!-- Selected Date -->
+<button class="p-2 bg-primary text-on-primary rounded-full font-body-md shadow-md scale-110">4</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">5</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">6</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">7</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">8</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">9</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">10</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">11</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">12</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">13</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">14</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">15</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">16</button>
+<button class="p-2 hover:bg-primary-container/30 rounded-full font-body-md transition-all active:scale-90">17</button>
+</div>
+</div>
+<!-- Time Selection Dropdown -->
+<div class="space-y-2">
+<label class="font-label-sm text-primary px-1">Plan Aralığı Seçelim</label>
+<div class="relative group">
+<select class="w-full appearance-none bg-surface-container-low border-2 border-primary-container rounded-lg px-4 py-4 pr-12 font-body-md focus:ring-0 focus:border-primary transition-all outline-none cursor-pointer">
+<option>16:00 - Kahve saati ☕</option>
+<option>19:00 - Akşam takılmacası 🌙</option>
+<option>12:00 - Öğle yemeği 🥪</option>
+</select>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-primary">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<!-- CTA Button -->
+<div class="pt-base">
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-title-md flex items-center justify-center gap-2 hover:bg-primary/90 transition-all squishy-active shadow-[0_4px_16px_rgba(120,85,94,0.3)]">
+                            İlerleyelim
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Visual Context Image (Small Bento Style) -->
+<div class="mt-element-gap grid grid-cols-2 gap-element-gap">
+<div class="bg-primary-container/20 rounded-lg h-32 overflow-hidden border border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A warm, cozy aesthetic flat-lay of a wooden table featuring a digital tablet showing a calendar app, a steaming cup of latte with heart latte art, and a small pink notebook. The lighting is soft morning sun, creating long gentle shadows in a minimalist kawaii style with soft pink and cream tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEFO-EHvCVg4NXMbXAlO8cvMn8afC92U1IkKEywkNzZjDrBWFGzL8XokigkbXQbX0esqLuEpt9YRx-LDS2Oss6sTmADno85VwPkH7PhRF7eYgGIQr3dj_17dynZZw0Dlfm1xQoflkJ3x4xm90BSAQbrWOXPhoe28F2M9u0CUlbt4q3C3lJIwMlkiJHH5K2z-Zig3-GIscq_TbHrfrp2OJX9tnS_Pi2ou-Ct2W4_ZgoahWHIpv2Hpk"/>
+</div>
+<div class="bg-secondary-container/20 rounded-lg h-32 flex flex-col items-center justify-center text-center p-4 border border-secondary-container">
+<span class="material-symbols-outlined text-secondary text-[40px] mb-1">alarm</span>
+<p class="font-label-sm text-on-secondary-container leading-tight">En tatlı anlar için vakit ayır!</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-low dark:bg-surface-container rounded-t-lg shadow-[0_-4px_20px_rgba(225,29,72,0.1)]">
+<div class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container-high transition-colors active:scale-98" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm">Keşfet</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-6 py-2 transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-label-sm text-label-sm">Planlarım</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container-high transition-colors active:scale-98" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profil</span>
+</a>
+</div>
+</nav>
+<script>
+        // Micro-interaction for date selection
+        document.querySelectorAll('.calendar-grid button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active classes from all
+                document.querySelectorAll('.calendar-grid button').forEach(btn => {
+                    btn.classList.remove('bg-primary', 'text-on-primary', 'shadow-md', 'scale-110');
+                    btn.classList.add('hover:bg-primary-container/30');
+                });
+                // Add to clicked
+                this.classList.add('bg-primary', 'text-on-primary', 'shadow-md', 'scale-110');
+                this.classList.remove('hover:bg-primary-container/30');
+            });
+        });
+    </script>
+</body></html>

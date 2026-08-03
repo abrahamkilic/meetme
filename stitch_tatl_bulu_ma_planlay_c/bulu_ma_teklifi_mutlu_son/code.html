@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Buluşalım - Kutlama!</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&amp;family=Nunito+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-bright": "#fff8f7",
+                    "surface-container-high": "#f6e4e4",
+                    "on-surface": "#221919",
+                    "surface-container-highest": "#f0dfde",
+                    "primary-container": "#ffd1dc",
+                    "tertiary": "#60603e",
+                    "on-tertiary-container": "#636340",
+                    "on-secondary-fixed-variant": "#5a422a",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#fceae9",
+                    "on-primary-fixed-variant": "#5e3e47",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#d3c3c5",
+                    "inverse-primary": "#e7bbc6",
+                    "surface": "#fff8f7",
+                    "secondary": "#74593f",
+                    "tertiary-container": "#e1dfb4",
+                    "primary-fixed": "#ffd9e2",
+                    "background": "#fff8f7",
+                    "surface-dim": "#e7d6d6",
+                    "on-secondary-container": "#795d43",
+                    "on-surface-variant": "#4f4446",
+                    "on-tertiary-fixed-variant": "#484828",
+                    "surface-container-low": "#fff0f0",
+                    "secondary-container": "#fed9b8",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#382e2e",
+                    "primary-fixed-dim": "#e7bbc6",
+                    "primary": "#78555e",
+                    "surface-tint": "#78555e",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#feedec",
+                    "tertiary-fixed-dim": "#cac99f",
+                    "on-primary-container": "#7a5761",
+                    "outline": "#817476",
+                    "secondary-fixed": "#ffdcbe",
+                    "on-background": "#221919",
+                    "on-secondary-fixed": "#2a1704",
+                    "on-primary-fixed": "#2d141c",
+                    "tertiary-fixed": "#e6e5b9",
+                    "secondary-fixed-dim": "#e3c0a0",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#f0dfde",
+                    "on-tertiary-fixed": "#1d1d03"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "section-margin": "40px",
+                    "container-padding": "24px",
+                    "element-gap": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Nunito Sans"],
+                    "label-sm": ["Quicksand"],
+                    "display-lg": ["Quicksand"],
+                    "headline-lg": ["Quicksand"],
+                    "headline-lg-mobile": ["Quicksand"],
+                    "title-md": ["Quicksand"],
+                    "body-md": ["Nunito Sans"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fff8f7;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .kawaii-shadow {
+            box-shadow: 0 10px 30px rgba(225, 29, 72, 0.1);
+        }
+
+        @keyframes heartJump {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        .animate-heart-jump {
+            animation: heartJump 0.8s ease-in-out infinite;
+        }
+
+        .floating-doodle {
+            position: absolute;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .bouncy-button {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .bouncy-button:active {
+            transform: scale(0.95);
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ffd1dc;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-on-surface">
+<!-- Top Navigation (Shell Suppressed for Task-Focused Reaction Screen) -->
+<header class="flex justify-between items-center w-full px-container-padding py-base max-w-[800px] mx-auto bg-transparent">
+<div class="font-display-lg text-display-lg text-primary">Buluşalım</div>
+<button class="text-primary hover:scale-105 transition-transform material-symbols-outlined p-2 bg-surface-container rounded-full">
+            favorite
+        </button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col items-center justify-center px-container-padding relative">
+<!-- Background Flourishes (Doodles) -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none">
+<span class="material-symbols-outlined floating-doodle text-primary-container text-6xl top-[10%] left-[10%]" style="transform: rotate(-15deg)">favorite</span>
+<span class="material-symbols-outlined floating-doodle text-secondary-container text-7xl bottom-[15%] right-[5%]" style="transform: rotate(20deg)">celebration</span>
+<span class="material-symbols-outlined floating-doodle text-tertiary-container text-5xl top-[40%] right-[10%]" style="transform: rotate(10deg)">stars</span>
+<span class="material-symbols-outlined floating-doodle text-primary-container text-4xl bottom-[20%] left-[15%]" style="transform: rotate(-25deg)">flutter_dash</span>
+</div>
+<!-- Reaction Card -->
+<div class="max-w-[450px] w-full bg-white rounded-lg p-8 flex flex-col items-center text-center kawaii-shadow relative z-10 border-2 border-surface-container-high transform transition-all">
+<!-- Hero Animation Area -->
+<div class="relative w-32 h-32 mb-element-gap">
+<div class="animate-heart-jump">
+<span class="material-symbols-outlined text-[100px] text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<!-- Mini hearts around -->
+<span class="material-symbols-outlined absolute -top-2 -right-4 text-secondary text-2xl animate-pulse">favorite</span>
+<span class="material-symbols-outlined absolute top-10 -left-6 text-tertiary text-xl animate-bounce">favorite</span>
+</div>
+<!-- Content -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-base leading-tight">
+                Yok artık, GERÇEKTEN Mİ?! 🎉
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-section-margin leading-relaxed">
+                Hayır dersen diye hazırladığım 10 sayfalık savunma çöp oldu... Ama olsun, mutluluktan uçuyorum!
+            </p>
+<!-- Image/Visual Asset -->
+<div class="w-full aspect-square rounded-xl overflow-hidden mb-section-margin kawaii-shadow bg-surface-container-low border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A cute, kawaii-style digital illustration of two happy characters celebrating with pink hearts and glitter. The art features soft pastel colors, primarily deep rose, cream, and warm peach, with a hand-drawn doodle aesthetic. The background is a soft gradient of light pink and white, reflecting a warm, joyful, and safe emotional atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2vRItthyB0CoGl7cA5OmMMh05D25S-v7_fU7-2xnQtpcx9pnfdIZlKpNczLE8jICW65M-iJMJ4fM-X_6ZgPFZ3EMgGucdWp5oxClTeLXB7RtP7CxqGeQj3I2bkrGgb9YDMriz985JtdBNYUoBe73wfbY0_2PpE9qUj7E45gWVhSdYo-x5T1ziaoB0IonS_wQCkF7vxfcuiThwLavZeF8aHKxKk33wev6Qfq7Q2QMeD1X1eIZ4Yow"/>
+</div>
+<!-- Action Button -->
+<button class="bouncy-button w-full bg-primary text-white py-4 px-8 rounded-full font-label-sm text-label-sm flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:brightness-110 active:scale-95">
+                Hadi plan yapalım!
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Secondary Fun Message -->
+<div class="mt-section-margin flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-full font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-lg">edit_document</span>
+            Savunma dosyaları geri dönüşüme gönderildi ♻️
+        </div>
+</main>
+<!-- Navigation Shell (Suppressed for this task-focused screen per instructions) -->
+<!-- Micro-interactions Script -->
+<script>
+        // Simple Confetti Effect on Load
+        function createConfetti() {
+            const colors = ['#78555e', '#ffd1dc', '#fed9b8', '#e1dfb4'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `scale(${Math.random() * 0.5 + 0.5})`;
+                confetti.style.opacity = Math.random();
+                
+                document.body.appendChild(confetti);
+
+                const duration = Math.random() * 3 + 2;
+                const destinationY = window.innerHeight + 10;
+                const destinationX = (Math.random() - 0.5) * 200;
+
+                confetti.animate([
+                    { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate(${destinationX}px, ${destinationY}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'cubic-bezier(0, .9, .57, 1)',
+                    fill: 'forwards'
+                });
+
+                setTimeout(() => confetti.remove(), duration * 1000);
+            }
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(createConfetti, 300);
+        });
+
+        // Click interaction for the button
+        document.querySelector('.bouncy-button').addEventListener('click', function() {
+            createConfetti();
+            this.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+                // Logic for next screen would go here
+            }, 100);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Buluşalım - Tatlı Bir Teklif</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&amp;family=Nunito+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#fff8f7",
+                        "surface-container-high": "#f6e4e4",
+                        "on-surface": "#221919",
+                        "surface-container-highest": "#f0dfde",
+                        "primary-container": "#ffd1dc",
+                        "tertiary": "#60603e",
+                        "on-tertiary-container": "#636340",
+                        "on-secondary-fixed-variant": "#5a422a",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#fceae9",
+                        "on-primary-fixed-variant": "#5e3e47",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#d3c3c5",
+                        "inverse-primary": "#e7bbc6",
+                        "surface": "#fff8f7",
+                        "secondary": "#74593f",
+                        "tertiary-container": "#e1dfb4",
+                        "primary-fixed": "#ffd9e2",
+                        "background": "#fff8f7",
+                        "surface-dim": "#e7d6d6",
+                        "on-secondary-container": "#795d43",
+                        "on-surface-variant": "#4f4446",
+                        "on-tertiary-fixed-variant": "#484828",
+                        "surface-container-low": "#fff0f0",
+                        "secondary-container": "#fed9b8",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#382e2e",
+                        "primary-fixed-dim": "#e7bbc6",
+                        "primary": "#78555e",
+                        "surface-tint": "#78555e",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#feedec",
+                        "tertiary-fixed-dim": "#cac99f",
+                        "on-primary-container": "#7a5761",
+                        "outline": "#817476",
+                        "secondary-fixed": "#ffdcbe",
+                        "on-background": "#221919",
+                        "on-secondary-fixed": "#2a1704",
+                        "on-primary-fixed": "#2d141c",
+                        "tertiary-fixed": "#e6e5b9",
+                        "secondary-fixed-dim": "#e3c0a0",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#f0dfde",
+                        "on-tertiary-fixed": "#1d1d03"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "section-margin": "40px",
+                        "container-padding": "24px",
+                        "element-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Nunito Sans"],
+                        "label-sm": ["Quicksand"],
+                        "display-lg": ["Quicksand"],
+                        "headline-lg": ["Quicksand"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "title-md": ["Quicksand"],
+                        "body-md": ["Nunito Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        .heart {
+            position: fixed;
+            color: #ffd1dc;
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+        }
+        .bouncy-hover:hover {
+            transform: scale(1.05);
+        }
+        .bouncy-hover:active {
+            transform: scale(0.95);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 40px rgba(225, 29, 72, 0.1);
+        }
+        #no-button {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 209, 220, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden min-h-screen">
+<div id="heart-container"></div>
+<!-- SCREEN 1: Landing / Question -->
+<main class="relative z-10 min-h-screen flex items-center justify-center p-container-padding" id="screen-1">
+<div class="glass-card max-w-[500px] w-full p-8 md:p-12 text-center rounded-lg card-shadow flex flex-col items-center gap-element-gap">
+<!-- Decorative Icon -->
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-primary leading-tight">
+                Benimle küçük bir buluşmaya var mısın? ☕✨
+            </h1>
+<p class="font-body-lg text-on-surface-variant">
+                Baskı yok ama 'Evet' desen harika olur!
+            </p>
+<div class="flex flex-col md:flex-row gap-4 mt-8 w-full justify-center items-center">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-sm text-lg bouncy-hover transition-all duration-300 card-shadow order-1 md:order-1" onclick="showScreen2()">
+                    Evet! 💕
+                </button>
+<button class="border-2 border-outline text-on-surface-variant px-10 py-4 rounded-full font-label-sm text-lg bouncy-hover transition-all duration-300 order-2 md:order-2" id="no-button">
+                    Hayır 💔
+                </button>
+</div>
+</div>
+</main>
+<!-- SCREEN 2: Success Screen (Hidden by default) -->
+<main class="hidden relative z-10 min-h-screen flex flex-col items-center justify-center p-container-padding max-w-[800px] mx-auto" id="screen-2">
+<!-- Header Mockup from JSON inspiration -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-container-padding py-base bg-transparent z-50">
+<div class="font-display-lg text-primary">Buluşalım</div>
+<button class="w-12 h-12 flex items-center justify-center rounded-full hover:scale-105 transition-transform text-primary">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</header>
+<div class="w-full space-y-8 animate-in fade-in zoom-in duration-700">
+<div class="text-center">
+<div class="inline-block px-4 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold mb-4 uppercase tracking-widest">
+                    Harika Bir Karar!
+                </div>
+<h2 class="font-display-lg text-primary mb-4">Yaşasın! Plan Yapalım! 🎉</h2>
+<p class="font-body-lg text-on-surface-variant max-w-md mx-auto">
+                    İşte ikimiz için seçtiğim bazı tatlı mekan ve etkinlik önerileri. Hangisi seni daha çok heyecanlandırıyor?
+                </p>
+</div>
+<!-- Bento Grid of Proposals -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Large Feature Card -->
+<div class="md:col-span-2 glass-card rounded-lg overflow-hidden flex flex-col hover:shadow-xl transition-shadow group">
+<div class="h-64 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="A cozy, sun-drenched artisan coffee shop with pastel pink walls, light wood furniture, and delicate flower arrangements on every table. Large windows let in soft morning light, creating a warm, inviting atmosphere perfect for a friendly gathering. The aesthetic is clean, minimalist, and deeply charming, reflecting a soft and kawaii-inspired interior design." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCgvdySmwDxyjJoBEfW3FreVvRDNqe1QaDJFWqxuqiHXnG1qTrRFbW2fjiLEOhOjIBmx-VVHxSOpwc2ORUzT8R2CPhbFBhQcYAu7OB6l6qIvQvkPNZ3K3REEN5UNTI9f_7LlQE2m0cMNAhSp9QlB78enoue4HU8MM_LUmawfOKiU4S8dNf2XpuAWpdkJcVIBaNoajQORS0fU9kRzxSd0UKWAT_H79Bfuv1eJ5_slf0wUiDpb6wNShg')"></div>
+<div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-xs font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">star</span> Popüler
+                        </div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex gap-2 mb-3">
+<span class="bg-primary-container text-on-primary-container px-3 py-0.5 rounded-full text-xs font-bold">Kahve</span>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-0.5 rounded-full text-xs font-bold">Sohbet</span>
+</div>
+<h3 class="font-title-md text-primary mb-2">Artizan Kahve &amp; Tatlı Keyfi</h3>
+<p class="text-on-surface-variant text-sm mb-6">Şehrin en şirin köşesinde, taze kavrulmuş kahve kokusu eşliğinde derin sohbetlere dalalım mı?</p>
+<button class="mt-auto bg-primary text-on-primary w-full py-3 rounded-full flex items-center justify-center gap-2 font-label-sm bouncy-hover">
+                            Bunu Seç <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+</div>
+<!-- Side Card 1 -->
+<div class="glass-card rounded-lg overflow-hidden flex flex-col hover:shadow-xl transition-shadow group">
+<div class="h-48 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="A whimsical garden park during late afternoon, featuring cherry blossoms in soft pink hues and winding stone paths. The lighting is golden and ethereal, casting long, gentle shadows across lush green grass. The scene evokes a feeling of peace, safety, and romantic playfulness in a modern digital art style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAl7RmohhpUsgWndC2vYq7I2g4hoauRBkIx5_1fhBzd9H59uk1fwFF4yJdMrDXkRugRMtsoVaRmEogG4KDIplvNKOgnsVbF2fEe5RuSDR7MS1tkfGyDqcSRRDa-DCPm93ubkwOfgXetSgu1UwDsh4XuZubLRigh4WaGkCpoqjpapXb8gkj0sT8K64gwZQcCHJbVG9zkauop22CaL_bttzsvx3VhEMpWM911Fqc6OXJA5KAOjBhfVSk')"></div>
+</div>
+<div class="p-6">
+<div class="flex gap-2 mb-3">
+<span class="bg-tertiary-container text-on-tertiary-container px-3 py-0.5 rounded-full text-xs font-bold">Doğa</span>
+</div>
+<h3 class="font-title-md text-primary mb-2">Parkta Piknik</h3>
+<p class="text-on-surface-variant text-sm mb-6">Hafif bir esinti, birkaç atıştırmalık ve huzur...</p>
+<button class="w-full py-3 border-2 border-primary text-primary rounded-full font-label-sm hover:bg-primary-container transition-colors">
+                            Neden Olmasın?
+                        </button>
+</div>
+</div>
+<!-- Side Card 2 -->
+<div class="glass-card rounded-lg overflow-hidden flex flex-col hover:shadow-xl transition-shadow group">
+<div class="h-48 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="A modern, high-end boutique cinema lounge with plush velvet seats in deep rose, dim atmospheric lighting, and golden accents. The screen in the distance shows a blurry romantic scene. The overall vibe is luxurious yet intimate and cozy, adhering to a sophisticated light-mode luxury design palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBoFb8lipYoNCT0A_qPveW0kOYdgAiQRDyfiRlvJ154ocbEdXE5vfsrXvVe7YVXxp3q5piNluAKnBNUi6pTyJElpKez_ERgbzx7_hrJfop6-3DVUhZ78Xwc2pSNGPcsPSDKs7GiIy00UKCAzQB-gvQGncy0QeU5LLZMYQTJdTaLvf_cQTkll09siSEKVIOpdAosRMJwOJc5TRqNJxHd6bj7LU_G22bGXRer8kFqCw7yLYoR0lKUuY0')"></div>
+</div>
+<div class="p-6">
+<div class="flex gap-2 mb-3">
+<span class="bg-primary-container text-on-primary-container px-3 py-0.5 rounded-full text-xs font-bold">Sinema</span>
+</div>
+<h3 class="font-title-md text-primary mb-2">Film Gecesi</h3>
+<p class="text-on-surface-variant text-sm mb-6">Patlamış mısır ve güzel bir hikaye bizi bekliyor.</p>
+<button class="w-full py-3 border-2 border-primary text-primary rounded-full font-label-sm hover:bg-primary-container transition-colors">
+                            Hemen Gitsek?
+                        </button>
+</div>
+</div>
+<!-- Map Section -->
+<div class="md:col-span-2 glass-card rounded-lg p-6 flex flex-col md:flex-row gap-6 items-center">
+<div class="w-full md:w-1/3 text-center md:text-left">
+<span class="material-symbols-outlined text-4xl text-secondary mb-2">location_on</span>
+<h3 class="font-title-md text-primary">Neredeyiz?</h3>
+<p class="text-sm text-on-surface-variant">Sana en yakın, en tatlı konumu belirleyelim.</p>
+</div>
+<div class="w-full md:w-2/3 h-40 rounded-lg overflow-hidden grayscale contrast-75 brightness-110 hover:grayscale-0 transition-all duration-500">
+<img class="w-full h-full object-cover" data-alt="A stylized, clean vector map of a coastal neighborhood with soft pastel streets and prominent heart icons marking specific locations. The design is modern, airy, and user-friendly, with a focus on ease of navigation and a cheerful aesthetic." data-location="Istanbul, Kadıköy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLLC1WFf4KOKqKZjrdiUQKrg23-g-tKzPFg0o5B8LH8nCpPxOWXv_vTqnxUiinx3SuNFVc7K0kr4p8kfSh3zaeicE5CBCjXvsQF0X9ExcYexUBscPSeXF49tE-I6TA7Nwj26eEUbI1wyHlje8v4Mm2YhlXoFWk3f7J2Y-KYs9QFrVbzY8DcntScfbi6tInFbv10lJtMwn8NIFiM929itzB8Fd5d9oUFY_AtyipGTaZM9slCUTFUAM"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Shared Component: BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-low dark:bg-surface-container shadow-[0_-4px_20px_rgba(225,29,72,0.1)] rounded-t-lg">
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-6 py-2 transition-transform active:scale-95 duration-200">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm">Keşfet</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container-high transition-colors rounded-full transition-transform active:scale-95 duration-200">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-sm text-label-sm">Planlarım</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container-high transition-colors rounded-full transition-transform active:scale-95 duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profil</span>
+</div>
+</nav>
+</main>
+<script>
+        // Floating Heart Particles System
+        function createHeart() {
+            const heart = document.createElement('span');
+            heart.classList.add('heart', 'material-symbols-outlined');
+            heart.innerHTML = 'favorite';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animation = `float ${heart.style.animationDuration} linear forwards`;
+            
+            document.getElementById('heart-container').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // Screen Navigation Logic
+        function showScreen2() {
+            const s1 = document.getElementById('screen-1');
+            const s2 = document.getElementById('screen-2');
+            
+            s1.classList.add('transition-all', 'duration-500', 'opacity-0', 'scale-90');
+            setTimeout(() => {
+                s1.classList.add('hidden');
+                s2.classList.remove('hidden');
+                s2.classList.add('animate-in', 'fade-in', 'slide-in-from-bottom-10');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 500);
+        }
+
+        // Elusive "No" Button Logic
+        const noBtn = document.getElementById('no-button');
+        
+        function moveNoButton() {
+            const padding = 100;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.zIndex = '100';
+            
+            // Randomly scale down slightly to make it look like it's running away
+            noBtn.style.transform = `scale(${0.8 + Math.random() * 0.4})`;
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // Small Micro-interaction for primary buttons
+        document.querySelectorAll('.bouncy-hover').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.add('scale-95');
+                setTimeout(() => this.classList.remove('scale-95'), 150);
+            });
+        });
+    </script>
+</body></html>

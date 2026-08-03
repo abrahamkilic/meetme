@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html class="light" lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<meta name="theme-color" content="#fff8f7" />
+<title>Buluşalım — Tatlı Bir Teklif</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="/assets/theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+<link href="/assets/styles.css" rel="stylesheet" />
+</head>
+
+<body class="bg-background text-on-surface font-body-md text-body-md min-h-screen">
+<!-- Arka planda kalpler/yuvarlaklar içinde sürekli değişen fotoğraflar -->
+<div id="foto-katman" aria-hidden="true"></div>
+<div id="fx-layer"></div>
+
+<!-- ══════════════ ÜST BAR ══════════════ -->
+<header class="fixed top-0 left-0 w-full z-40 bg-background/80 backdrop-blur-sm hidden" id="app-header">
+  <div class="flex justify-between items-center w-full px-container-padding py-base max-w-[800px] mx-auto">
+    <button class="w-11 h-11 flex items-center justify-center rounded-full text-primary bouncy hover:bg-surface-container" id="btn-geri" aria-label="Geri">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+    <h1 class="font-display-lg text-headline-lg-mobile text-primary">Buluşalım</h1>
+    <button class="w-11 h-11 flex items-center justify-center rounded-full text-primary bouncy hover:bg-surface-container" id="btn-kalp" aria-label="Kalp yolla">
+      <span class="material-symbols-outlined fill">favorite</span>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════════ 1 · TEKLİF ══════════════ -->
+<main class="screen is-active relative z-10 min-h-screen items-center justify-center p-container-padding" data-screen="teklif">
+  <div class="glass-card max-w-[500px] w-full p-8 md:p-12 text-center rounded-lg kawaii-shadow flex flex-col items-center gap-element-gap">
+    <div class="relative w-24 h-24 mb-2">
+      <div class="w-24 h-24 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-4 border-surface-container-lowest kawaii-shadow">
+        <span class="material-symbols-outlined fill text-4xl text-primary" id="avatar-yedek">favorite</span>
+        <img class="w-full h-full object-cover hidden" id="avatar" alt="" referrerpolicy="no-referrer" />
+      </div>
+      <span class="material-symbols-outlined fill absolute -bottom-1 -right-1 text-2xl text-primary bg-surface-container-lowest rounded-full p-1">favorite</span>
+    </div>
+
+    <p class="font-title-md text-title-md text-on-surface-variant" id="selamlama">Selam! ☕✨</p>
+
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:text-headline-lg text-primary leading-tight">
+      Benimle küçük bir buluşmaya var mısın? ☕✨
+    </h2>
+    <p class="font-body-lg text-body-lg text-on-surface-variant">
+      Baskı yok ama 'Evet' desen harika olur!
+    </p>
+    <div class="flex flex-col md:flex-row gap-4 mt-8 w-full justify-center items-center">
+      <button class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-sm text-lg bouncy kawaii-shadow" id="btn-evet">
+        Evet! 💕
+      </button>
+      <button class="border-2 border-outline text-on-surface-variant px-10 py-4 rounded-full font-label-sm text-lg bouncy" id="btn-hayir">
+        Hayır 💔
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- ══════════════ 2 · EŞLEŞME ══════════════ -->
+<main class="screen relative z-10 min-h-screen flex-col items-center justify-center px-container-padding py-16" data-screen="eslesme">
+  <div class="w-full max-w-[600px] flex flex-col items-center text-center gap-element-gap">
+
+    <p class="font-label-sm text-label-sm uppercase tracking-[0.2em] text-secondary">Bir eşleşme var</p>
+
+    <h2 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary leading-tight" id="eslesme-baslik">
+      Eşleştik! 💘
+    </h2>
+
+    <!-- İki yüz + ortada patlayan kalp -->
+    <div class="flex items-center justify-center my-4 w-full">
+      <div class="eslesme-yuz eslesme-sol -mr-6 md:-mr-8 relative z-10">
+        <span class="material-symbols-outlined fill text-5xl text-primary" id="eslesme-sol-yedek">person</span>
+        <img class="hidden" id="eslesme-sol-foto" alt="" referrerpolicy="no-referrer" />
+      </div>
+
+      <div class="relative z-20 w-16 h-16 md:w-20 md:h-20 shrink-0 flex items-center justify-center">
+        <span class="eslesme-halka"></span>
+        <span class="eslesme-kalp material-symbols-outlined fill text-[56px] md:text-[68px] text-primary drop-shadow-lg">favorite</span>
+      </div>
+
+      <div class="eslesme-yuz eslesme-sag -ml-6 md:-ml-8 relative z-10">
+        <span class="material-symbols-outlined fill text-5xl text-primary" id="eslesme-sag-yedek">person</span>
+        <img class="hidden" id="eslesme-sag-foto" alt="" referrerpolicy="no-referrer" />
+      </div>
+    </div>
+
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md" id="eslesme-alt">
+      Bu ikili bir şeyler yapmalı bence 👀
+    </p>
+
+    <button class="bouncy mt-4 bg-primary text-on-primary py-4 px-10 rounded-full font-title-md text-title-md flex items-center justify-center gap-2 kawaii-shadow" id="btn-eslesme-devam">
+      Devam et
+      <span class="material-symbols-outlined">arrow_forward</span>
+    </button>
+  </div>
+</main>
+
+<!-- ══════════════ 3 · KUTLAMA ══════════════ -->
+<main class="screen relative z-10 min-h-screen flex-col items-center justify-center px-container-padding pt-24 pb-16" data-screen="kutlama">
+  <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <span class="material-symbols-outlined absolute top-[10%] left-[8%] text-6xl text-primary-container animate-doodle opacity-40">favorite</span>
+    <span class="material-symbols-outlined absolute bottom-[15%] right-[6%] text-7xl text-secondary-container animate-doodle-delayed opacity-40">celebration</span>
+    <span class="material-symbols-outlined absolute top-[40%] right-[10%] text-5xl text-tertiary-container animate-doodle opacity-30">stars</span>
+    <span class="material-symbols-outlined absolute bottom-[22%] left-[12%] text-4xl text-primary-container animate-doodle-delayed opacity-30">local_cafe</span>
+  </div>
+
+  <div class="max-w-[450px] w-full bg-surface-container-lowest rounded-lg p-8 flex flex-col items-center text-center kawaii-shadow relative z-10 border-2 border-surface-container-high">
+    <div class="relative w-32 h-32 mb-element-gap flex items-center justify-center">
+      <div class="animate-heart-jump">
+        <span class="material-symbols-outlined fill text-[100px] text-primary">favorite</span>
+      </div>
+      <span class="material-symbols-outlined fill absolute -top-1 -right-2 text-secondary text-2xl animate-pulse">favorite</span>
+      <span class="material-symbols-outlined fill absolute top-10 -left-4 text-tertiary text-xl animate-bounce">favorite</span>
+    </div>
+
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:text-headline-lg text-primary mb-base leading-tight">
+      Yok artık, GERÇEKTEN Mİ?! 🎉
+    </h2>
+    <p class="font-body-lg text-body-lg text-on-surface-variant mb-section-margin leading-relaxed">
+      O "evet"i okuduğum an kalbim bir tuhaf oldu. Bugüne kadar duyduğum en güzel kelime,
+      ve şu an dünyanın en şanslı insanı benim. 💗
+    </p>
+
+    <div class="w-full aspect-square rounded-md overflow-hidden mb-section-margin kawaii-shadow bg-surface-container-low border-2 border-primary-container relative" id="kutlama-gorsel">
+      <img class="w-full h-full object-cover transition-opacity duration-700" loading="lazy"
+        alt="İki mutlu karakterin pembe kalpler ve simlerle kutlama yaptığı kawaii tarzı çizim"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2vRItthyB0CoGl7cA5OmMMh05D25S-v7_fU7-2xnQtpcx9pnfdIZlKpNczLE8jICW65M-iJMJ4fM-X_6ZgPFZ3EMgGucdWp5oxClTeLXB7RtP7CxqGeQj3I2bkrGgb9YDMriz985JtdBNYUoBe73wfbY0_2PpE9qUj7E45gWVhSdYo-x5T1ziaoB0IonS_wQCkF7vxfcuiThwLavZeF8aHKxKk33wev6Qfq7Q2QMeD1X1eIZ4Yow" />
+    </div>
+
+    <button class="bouncy w-full bg-primary text-on-primary py-4 px-8 rounded-full font-label-sm text-label-sm flex items-center justify-center gap-2 kawaii-shadow" id="btn-plan-yapalim">
+      Hadi plan yapalım!
+      <span class="material-symbols-outlined">arrow_forward</span>
+    </button>
+  </div>
+
+  <div class="mt-section-margin flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-full font-label-sm text-label-sm text-on-surface-variant relative z-10">
+    <span class="material-symbols-outlined text-primary text-lg fill">favorite</span>
+    Bu anı bir kenara not ediyorum 💌
+  </div>
+</main>
+
+<!-- ══════════════ 3 · TAKVİM ══════════════ -->
+<main class="screen relative z-10 min-h-screen flex-col items-center px-container-padding pt-24 pb-32 heart-pattern" data-screen="takvim">
+  <div class="w-full max-w-[800px]">
+    <div class="flex justify-center items-center gap-2 mb-section-margin" data-progress="2" aria-label="4 adımdan 2. adım"></div>
+
+    <div class="bg-surface-container-lowest rounded-lg p-container-padding kawaii-shadow-lg border-2 border-primary-container relative overflow-hidden">
+      <div class="absolute -top-4 -right-4 opacity-10 rotate-12 pointer-events-none" aria-hidden="true">
+        <span class="material-symbols-outlined text-[120px]">calendar_month</span>
+      </div>
+
+      <div class="relative z-10 space-y-element-gap">
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface text-center mb-base">
+          Eee... Ne zaman müsaitsin? 📅
+        </h2>
+
+        <!-- Takvim -->
+        <div class="bg-surface-container-low rounded-lg p-4 border border-outline-variant/30">
+          <div class="flex items-center justify-between mb-4 px-2">
+            <span class="font-title-md text-title-md text-primary" id="takvim-baslik">—</span>
+            <div class="flex gap-2">
+              <button class="p-1 rounded-full text-on-surface-variant hover:bg-primary-container transition-colors disabled:opacity-30 disabled:hover:bg-transparent" id="ay-onceki" aria-label="Önceki ay">
+                <span class="material-symbols-outlined">chevron_left</span>
+              </button>
+              <button class="p-1 rounded-full text-on-surface-variant hover:bg-primary-container transition-colors" id="ay-sonraki" aria-label="Sonraki ay">
+                <span class="material-symbols-outlined">chevron_right</span>
+              </button>
+            </div>
+          </div>
+          <div class="calendar-grid text-center font-label-sm text-label-sm text-on-surface-variant mb-2" aria-hidden="true">
+            <span>Pt</span><span>Sa</span><span>Ça</span><span>Pe</span><span>Cu</span><span>Ct</span><span>Pz</span>
+          </div>
+          <div class="calendar-grid text-center" id="takvim-gunler"></div>
+        </div>
+
+        <!-- Saat -->
+        <div class="space-y-2">
+          <label class="font-label-sm text-label-sm text-primary px-1 block" for="saat-secimi">Plan aralığını seçelim</label>
+          <div class="relative">
+            <select class="field field-select appearance-none" id="saat-secimi">
+              <option value="16:00">16:00 — Kahve saati ☕</option>
+              <option value="19:00">19:00 — Akşam takılmacası 🌙</option>
+              <option value="12:00">12:00 — Öğle yemeği 🥪</option>
+            </select>
+            <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-primary">expand_more</span>
+          </div>
+        </div>
+
+        <div class="pt-base">
+          <button class="bouncy w-full bg-primary text-on-primary py-4 rounded-lg font-title-md text-title-md flex items-center justify-center gap-2 kawaii-shadow" id="btn-takvim-ileri" disabled>
+            İlerleyelim
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+          <p class="text-center mt-3 font-label-sm text-label-sm text-on-surface-variant" id="takvim-ipucu">Önce takvimden bir gün seç 🗓️</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-element-gap grid grid-cols-2 gap-element-gap">
+      <div class="bg-primary-container/20 rounded-lg h-32 overflow-hidden border border-primary-container">
+        <img class="w-full h-full object-cover" loading="lazy"
+          alt="Ahşap masada takvim uygulaması açık bir tablet, kalpli latte ve pembe defter"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEFO-EHvCVg4NXMbXAlO8cvMn8afC92U1IkKEywkNzZjDrBWFGzL8XokigkbXQbX0esqLuEpt9YRx-LDS2Oss6sTmADno85VwPkH7PhRF7eYgGIQr3dj_17dynZZw0Dlfm1xQoflkJ3x4xm90BSAQbrWOXPhoe28F2M9u0CUlbt4q3C3lJIwMlkiJHH5K2z-Zig3-GIscq_TbHrfrp2OJX9tnS_Pi2ou-Ct2W4_ZgoahWHIpv2Hpk" />
+      </div>
+      <div class="bg-secondary-container/20 rounded-lg h-32 flex flex-col items-center justify-center text-center p-4 border border-secondary-container">
+        <span class="material-symbols-outlined text-secondary text-[40px] mb-1">alarm</span>
+        <p class="font-label-sm text-label-sm text-on-secondary-container leading-tight">En tatlı anlar için vakit ayır!</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ══════════════ 4 · AKTİVİTE ══════════════ -->
+<main class="screen relative z-10 min-h-screen flex-col items-center px-container-padding pt-24 pb-32" data-screen="aktivite">
+  <div class="absolute inset-0 -z-10 opacity-[0.05] pointer-events-none" aria-hidden="true">
+    <svg viewBox="0 0 800 800" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 50 Q 75 25 100 50 T 150 50" fill="none" stroke="#78555e" stroke-width="2"></path>
+      <path d="M700 100 C 720 80 750 80 770 100 S 800 150 770 180" fill="none" stroke="#78555e" stroke-width="2"></path>
+      <circle cx="100" cy="700" fill="none" r="20" stroke="#78555e" stroke-width="2"></circle>
+      <path d="M400 400 L 420 420 M 420 400 L 400 420" stroke="#78555e" stroke-width="2"></path>
+    </svg>
+  </div>
+
+  <div class="w-full max-w-[800px]">
+    <div class="flex justify-center items-center gap-2 mb-8" data-progress="3" aria-label="4 adımdan 3. adım"></div>
+
+    <div class="w-full bg-surface-container-lowest rounded-lg p-6 kawaii-shadow border border-surface-container">
+      <div class="text-center mb-8">
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Peki ne yapıyoruz / ne yiyoruz? 🍕☕</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">Senin için en keyifli seçeneği işaretle!</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="aktivite-listesi"></div>
+
+      <div class="mt-8 space-y-2">
+        <label class="font-label-sm text-label-sm text-primary px-1 block" for="not-alani">Küçük bir not bırak (isteğe bağlı)</label>
+        <input class="field" id="not-alani" maxlength="120" placeholder="En sevdiğimiz o küçük pastanede buluşalım mı?" />
+      </div>
+
+      <div class="mt-8">
+        <button class="bouncy w-full bg-primary text-on-primary py-4 rounded-full font-title-md text-title-md flex items-center justify-center gap-2 kawaii-shadow" id="btn-plani-tamamla" disabled>
+          Planı Tamamla ✨
+        </button>
+        <p class="text-center mt-3 font-label-sm text-label-sm text-on-surface-variant" id="aktivite-ipucu">Bir aktivite seçmeyi unutma 💗</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ══════════════ 5 · ÖZET ══════════════ -->
+<main class="screen relative z-10 min-h-screen flex-col items-center px-container-padding pt-24 pb-32" data-screen="ozet">
+  <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
+    <span class="material-symbols-outlined absolute top-[12%] left-[5%] text-[48px] text-primary-container animate-doodle opacity-40">favorite</span>
+    <span class="material-symbols-outlined absolute top-[28%] right-[8%] text-[32px] text-secondary-container animate-doodle-delayed opacity-40">celebration</span>
+    <span class="material-symbols-outlined absolute bottom-[18%] left-[10%] text-[40px] text-tertiary-container animate-doodle opacity-30">local_cafe</span>
+  </div>
+
+  <div class="w-full max-w-[800px] flex flex-col items-center gap-element-gap">
+    <div class="flex justify-center items-center gap-2 mb-4" data-progress="4" aria-label="4 adımdan 4. adım"></div>
+
+    <div class="text-center mb-base">
+      <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Harika! Planımız Hazır 🥳</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant">Bu harika günü sabırsızlıkla bekliyorum!</p>
+    </div>
+
+    <div class="w-full bg-surface-container-lowest rounded-lg p-6 kawaii-shadow border-2 border-surface-container-high relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-2 bg-primary-container"></div>
+      <div class="flex flex-col gap-6 pt-2">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-on-primary-container" id="ozet-aktivite-ikon">local_cafe</span>
+          </div>
+          <div>
+            <p class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Aktivite</p>
+            <p class="font-title-md text-title-md text-on-surface" id="ozet-aktivite">—</p>
+          </div>
+        </div>
+
+        <div class="h-px w-full bg-surface-variant"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-on-secondary-container">calendar_today</span>
+            </div>
+            <div>
+              <p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Tarih</p>
+              <p class="font-body-lg text-body-lg text-on-surface" id="ozet-tarih">—</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-on-tertiary-container">schedule</span>
+            </div>
+            <div>
+              <p class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider">Saat</p>
+              <p class="font-body-lg text-body-lg text-on-surface" id="ozet-saat">—</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-2 p-4 bg-surface-container-low rounded-lg border-l-4 border-primary">
+          <div class="flex gap-3 items-start">
+            <span class="material-symbols-outlined text-primary shrink-0">pin_drop</span>
+            <p class="font-body-md text-body-md text-on-surface italic" id="ozet-not">—</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full mt-2">
+      <button class="bouncy group w-full py-4 px-6 bg-primary hover:bg-on-primary-fixed-variant text-on-primary rounded-lg kawaii-shadow flex items-center justify-center gap-3" id="btn-kopyala">
+        <span class="material-symbols-outlined">content_copy</span>
+        <span class="font-title-md text-title-md">Planı Kopyala &amp; Bana At 📱</span>
+      </button>
+      <p class="text-center mt-4 font-label-sm text-label-sm text-on-surface-variant" id="kopyala-ipucu">Kopyaladıktan sonra WhatsApp üzerinden gönderebilirsin!</p>
+    </div>
+
+    <!-- Yapay zekâ ile üretilen "birlikte" fotoğrafı -->
+    <section class="w-full mt-section-margin bg-surface-container-lowest rounded-lg p-6 kawaii-shadow border-2 border-primary-container hidden" id="ai-kart">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-on-primary-container">auto_awesome</span>
+        </span>
+        <div class="text-left">
+          <p class="font-title-md text-title-md text-on-surface">Bizi böyle hayal ettim ✨</p>
+          <p class="font-label-sm text-label-sm text-on-surface-variant" id="ai-altyazi">Fotoğraf hazırlanıyor…</p>
+        </div>
+      </div>
+
+      <div class="w-full aspect-[4/3] rounded-md overflow-hidden bg-surface-container-low border border-primary-container/60 relative">
+        <div class="ai-iskelet absolute inset-0 flex flex-col items-center justify-center gap-2" id="ai-iskelet">
+          <span class="material-symbols-outlined text-4xl text-primary animate-pulse">brush</span>
+          <p class="font-label-sm text-label-sm text-primary px-6 text-center">Karemiz çiziliyor, bu biraz sürebilir…</p>
+        </div>
+        <img class="w-full h-full object-cover relative z-10 hidden" id="ai-gorsel"
+          alt="İkimizin birlikte vakit geçirdiği, yapay zekâ ile üretilmiş fotoğraf" />
+      </div>
+
+      <p class="font-label-sm text-label-sm text-on-surface-variant/70 mt-3 text-center">
+        Yapay zekâ ile üretildi — gerçek bir fotoğraf değil 🙂
+      </p>
+    </section>
+
+    <div class="w-full mt-section-margin grid grid-cols-2 gap-4">
+      <div class="aspect-square rounded-lg bg-cover bg-center shadow-md -rotate-2 hover:rotate-0 transition-transform"
+        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4nb8HxEz0wBB4MWFh796BCjEcpSJnrQOYiG-F0-rpjUwSQdho15E9jlnUya4ZAwaxXrNwIzoF59qa3T0kjWS5JzJIKLjQk-N9s1sHCwLGX02bYz187W-87g307MIzHB8oCgBR2FWDbp-stZBku885JpgMLYMPsmAE-QVmA9TyysNx35UiBa1X_B0oA4vmJqIjAeAeLnsPX59n_F1NgQUWODjjuRRtJMiZzNhnldpNaPg_nstrqfk')"
+        role="img" aria-label="Ahşap masada iki fincan kahve ve çilekli pasta dilimi"></div>
+      <div class="flex flex-col justify-center p-4 bg-primary-container/30 rounded-lg rotate-2 hover:rotate-0 transition-transform border border-primary/10 text-center">
+        <p class="text-headline-lg-mobile">💖</p>
+        <p class="font-label-sm text-label-sm text-primary mt-2" id="geri-sayim">Geri sayım başladı!</p>
+      </div>
+    </div>
+
+    <button class="mt-6 font-label-sm text-label-sm text-on-surface-variant underline underline-offset-4 hover:text-primary transition-colors" id="btn-bastan">
+      Planı baştan kur
+    </button>
+  </div>
+</main>
+
+<!-- ══════════════ + · KEŞFET (öneriler) ══════════════ -->
+<main class="screen relative z-10 min-h-screen flex-col items-center px-container-padding pt-24 pb-32" data-screen="kesfet">
+  <div class="w-full max-w-[800px] space-y-8">
+    <div class="text-center">
+      <div class="inline-block px-4 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold mb-4 uppercase tracking-widest">
+        Harika Bir Karar!
+      </div>
+      <h2 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary mb-4">Yaşasın! Plan Yapalım! 🎉</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mx-auto">
+        İşte ikimiz için seçtiğim bazı tatlı mekân ve etkinlik önerileri. Hangisi seni daha çok heyecanlandırıyor?
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="md:col-span-2 glass-card rounded-lg overflow-hidden flex flex-col hover:shadow-xl transition-shadow group">
+        <div class="h-64 relative overflow-hidden">
+          <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCgvdySmwDxyjJoBEfW3FreVvRDNqe1QaDJFWqxuqiHXnG1qTrRFbW2fjiLEOhOjIBmx-VVHxSOpwc2ORUzT8R2CPhbFBhQcYAu7OB6l6qIvQvkPNZ3K3REEN5UNTI9f_7LlQE2m0cMNAhSp9QlB78enoue4HU8MM_LUmawfOKiU4S8dNf2XpuAWpdkJcVIBaNoajQORS0fU9kRzxSd0UKWAT_H79Bfuv1eJ5_slf0wUiDpb6wNShg')"
+            role="img" aria-label="Pastel pembe duvarlı, güneş alan butik kahveci"></div>
+          <div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-xs font-bold text-primary flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">star</span> Popüler
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex gap-2 mb-3">
+            <span class="bg-primary-container text-on-primary-container px-3 py-0.5 rounded-full text-xs font-bold">Kahve</span>
+            <span class="bg-secondary-container text-on-secondary-container px-3 py-0.5 rounded-full text-xs font-bold">Sohbet</span>
+          </div>
+          <h3 class="font-title-md text-title-md text-primary mb-2">Artizan Kahve &amp; Tatlı Keyfi</h3>
+          <p class="text-on-surface-variant text-sm mb-6">Şehrin en şirin köşesinde, taze kavrulmuş kahve kokusu eşliğinde derin sohbetlere dalalım mı?</p>
+          <button class="bouncy mt-auto bg-primary text-on-primary w-full py-3 rounded-full flex items-center justify-center gap-2 font-label-sm text-label-sm"
+            data-mekan="Artizan Kahve &amp; Tatlı Keyfi" data-aktivite="kahve">
+            Bunu Seç <span class="material-symbols-outlined fill text-lg">favorite</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-lg overflow-hidden flex flex-col hover:shadow-xl transition-shadow group">
+        <div class="h-48 relative overflow-hidden">
+          <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAl7RmohhpUsgWndC2vYq7I2g4hoauRBkIx5_1fhBzd9H59uk1fwFF4yJdMrDXkRugRMtsoVaRmEogG4KDIplvNKOgnsVbF2fEe5RuSDR7MS1tkfGyDqcSRRDa-DCPm93ubkwOfgXetSgu1UwDsh4XuZubLRigh4WaGkCpoqjpapXb8gkj0sT8K64gwZQcCHJbVG9zkauop22CaL_bttzsvx3VhEMpWM911Fqc6OXJA5KAOjBhfVSk')"
+            role="img" aria-label="Kiraz çiçekleriyle dolu, altın ışıklı bir park"></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex gap-2 mb-3">
+            <span class="bg-tertiary-container text-on-tertiary-container px-3 py-0.5 rounded-full text-xs font-bold">Doğa</span>
+          </div>
+          <h3 class="font-title-md text-title-md text-primary mb-2">Parkta Piknik</h3>
+          <p class="text-on-surface-variant text-sm mb-6">Hafif bir esinti, birkaç atıştırmalık ve huzur...</p>
+          <button class="bouncy mt-auto w-full py-3 border-2 border-primary text-primary rounded-full font-label-sm text-label-sm hover:bg-primary-container transition-colors"
+            data-mekan="Parkta Piknik" data-aktivite="yuruyus">
+            Neden Olmasın?
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-lg overflow-hidden flex flex-col hover:shadow-xl transition-shadow group">
+        <div class="h-48 relative overflow-hidden">
+          <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBoFb8lipYoNCT0A_qPveW0kOYdgAiQRDyfiRlvJ154ocbEdXE5vfsrXvVe7YVXxp3q5piNluAKnBNUi6pTyJElpKez_ERgbzx7_hrJfop6-3DVUhZ78Xwc2pSNGPcsPSDKs7GiIy00UKCAzQB-gvQGncy0QeU5LLZMYQTJdTaLvf_cQTkll09siSEKVIOpdAosRMJwOJc5TRqNJxHd6bj7LU_G22bGXRer8kFqCw7yLYoR0lKUuY0')"
+            role="img" aria-label="Kadife koltuklu, loş ışıklı butik sinema salonu"></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex gap-2 mb-3">
+            <span class="bg-primary-container text-on-primary-container px-3 py-0.5 rounded-full text-xs font-bold">Sinema</span>
+          </div>
+          <h3 class="font-title-md text-title-md text-primary mb-2">Film Gecesi</h3>
+          <p class="text-on-surface-variant text-sm mb-6">Patlamış mısır ve güzel bir hikâye bizi bekliyor.</p>
+          <button class="bouncy mt-auto w-full py-3 border-2 border-primary text-primary rounded-full font-label-sm text-label-sm hover:bg-primary-container transition-colors"
+            data-mekan="Film Gecesi" data-aktivite="sohbet">
+            Hemen Gitsek?
+          </button>
+        </div>
+      </div>
+
+      <div class="md:col-span-3 glass-card rounded-lg p-6 flex flex-col md:flex-row gap-6 items-center">
+        <div class="w-full md:w-1/3 text-center md:text-left">
+          <span class="material-symbols-outlined text-4xl text-secondary mb-2">location_on</span>
+          <h3 class="font-title-md text-title-md text-primary">Neredeyiz?</h3>
+          <p class="text-sm text-on-surface-variant">Sana en yakın, en tatlı konumu belirleyelim.</p>
+        </div>
+        <div class="w-full md:w-2/3 h-40 rounded-lg overflow-hidden grayscale contrast-75 brightness-110 hover:grayscale-0 transition-all duration-500">
+          <img class="w-full h-full object-cover" loading="lazy"
+            alt="Kalp ikonlarıyla işaretlenmiş sahil mahallesi haritası — İstanbul, Kadıköy"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLLC1WFf4KOKqKZjrdiUQKrg23-g-tKzPFg0o5B8LH8nCpPxOWXv_vTqnxUiinx3SuNFVc7K0kr4p8kfSh3zaeicE5CBCjXvsQF0X9ExcYexUBscPSeXF49tE-I6TA7Nwj26eEUbI1wyHlje8v4Mm2YhlXoFWk3f7J2Y-KYs9QFrVbzY8DcntScfbi6tInFbv10lJtMwn8NIFiM929itzB8Fd5d9oUFY_AtyipGTaZM9slCUTFUAM" />
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ══════════════ ALT MENÜ ══════════════ -->
+<nav class="fixed bottom-0 left-0 w-full z-50 hidden justify-around items-center px-4 pb-4 pt-2 bg-surface-container-low shadow-[0_-4px_20px_rgba(225,29,72,0.1)] rounded-t-lg" id="alt-menu">
+  <button class="nav-item flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 rounded-full transition-all active:scale-95" data-hedef="kesfet">
+    <span class="material-symbols-outlined">explore</span>
+    <span class="font-label-sm text-label-sm">Keşfet</span>
+  </button>
+  <button class="nav-item flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 rounded-full transition-all active:scale-95" data-hedef="takvim">
+    <span class="material-symbols-outlined">calendar_today</span>
+    <span class="font-label-sm text-label-sm">Planlarım</span>
+  </button>
+  <button class="nav-item flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 rounded-full transition-all active:scale-95" data-hedef="profil">
+    <span class="material-symbols-outlined">person</span>
+    <span class="font-label-sm text-label-sm">Profil</span>
+  </button>
+</nav>
+
+<!-- Konuşma balonu bildirimi -->
+<div class="fixed left-1/2 -translate-x-1/2 bottom-28 z-[70] px-4 py-2 bg-surface-container-low border-2 border-primary-container rounded-lg font-label-sm text-label-sm text-on-surface speech-bubble opacity-0 pointer-events-none transition-opacity duration-300" id="balon" role="status"></div>
+
+<script src="/assets/invite.js"></script>
+</body>
+</html>
